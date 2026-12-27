@@ -1,6 +1,6 @@
 {
-  "version": "1.1.82",
-  "versionCode": 20,
-  "apkUrl": "https://mon-site.pages.dev/sakina-1.1.82.apk",
-  "notes": "Version 1.1.82 : J -> يوم (AR) / D (EN), boutons Export/Import, 6 onglets du guide et 5 cartes Douaa traduits."
+  "version": "1.1.87",
+  "versionCode": 25,
+  "apkUrl": "https://mon-site.pages.dev/sakina-1.1.87.apk",
+  "notes": "Version 1.1.87 : Sakinah dans le footer et chiffres standards (0-9) forcés partout, y compris les dates arabes."
 }

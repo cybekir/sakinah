@@ -2295,8 +2295,8 @@
     </section>
 
     <footer class="app-footer" id="appFooter">
-      <div>Sakina • 1.1.82</div>
-      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.82" aria-label="Send an email about Sakina" title="Send an email about Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
+      <div>Sakinah • 1.1.87</div>
+      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.87" aria-label="Send an email about Sakina" title="Send an email about Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
     </footer>
   </div>
 
@@ -2321,7 +2321,7 @@
 
   <script>
     // --- Configuration mise à jour automatique ---
-    const CURRENT_VERSION_CODE = 20;
+    const CURRENT_VERSION_CODE = 25;
     const UPDATE_VERSION_URL = "https://mon-site.pages.dev/version.json";
 
     const STORAGE_KEY = 'sakinah_app_data_v19';
@@ -2841,7 +2841,7 @@
         notifLeadLabel: 'أيام قبل البداية',
         notifEndLeadLabel: 'أيام قبل النهاية',
         btnValidateAlert: '✅ تأكيد',
-        alertSavedMsg: (b, e) => `${b}ي قبل البداية • ${e}ي قبل النهاية`,
+        alertSavedMsg: (b, e) => `${b} يوم قبل البداية • ${e} يوم قبل النهاية`,
         dayUnitShort: 'يوم',
         popupCloseBtn: '🌸 إغلاق',
         popupNextBtn: '💖 رسالة لطيفة أخرى',
@@ -3308,7 +3308,7 @@
       const tr = t();
       const y = viewDate.getFullYear();
       const m = viewDate.getMonth();
-      document.getElementById('calTitle').textContent = viewDate.toLocaleDateString(tr.locale, { month: 'long', year: 'numeric' });
+      document.getElementById('calTitle').textContent = formatDateLatin(viewDate, tr.locale, { month: 'long', year: 'numeric' });
 
       const grid = document.getElementById('calGrid');
       grid.innerHTML = '';
@@ -3853,7 +3853,7 @@
       const tr = t();
       const today = new Date();
       const todayKey = fmtKey(today);
-      document.getElementById('todayText').textContent = today.toLocaleDateString(tr.locale, {
+      document.getElementById('todayText').textContent = formatDateLatin(today, tr.locale, {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
       });
 
@@ -3912,8 +3912,8 @@
       } else {
         const lastCycle = s.cycles[s.cycles.length - 1];
         const nextDate = new Date(lastCycle.start.getTime() + (state.cycleLen * 86400000));
-        const startStr = `<span class="cycle-date-pink">${lastCycle.start.toLocaleDateString(tr.locale)}</span>`;
-        const nextStr = `<span class="cycle-date-pink">${nextDate.toLocaleDateString(tr.locale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>`;
+        const startStr = `<span class="cycle-date-pink">${formatDateLatin(lastCycle.start, tr.locale)}</span>`;
+        const nextStr = `<span class="cycle-date-pink">${formatDateLatin(nextDate, tr.locale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>`;
         nextEl.innerHTML = tr.nextCycleText(startStr, lastCycle.days, nextStr, state.cycleLen);
       }
 
@@ -3932,8 +3932,8 @@
         hist.innerHTML = [...s.cycles].reverse().map(c => `
           <div class="hist-item">
             <div>
-              <strong>${c.start.toLocaleDateString(tr.locale)}</strong>
-              ${c.days > 1 ? ' → ' + c.end.toLocaleDateString(tr.locale) : ''}
+              <strong>${formatDateLatin(c.start, tr.locale)}</strong>
+              ${c.days > 1 ? ' → ' + formatDateLatin(c.end, tr.locale) : ''}
             </div>
             <div style="display:flex; gap:6px;">
               <span class="badge badge-pink">${c.days} ${state.lang === 'fr' && c.days > 1 ? 'js' : tr.dayShort}</span>
@@ -4648,7 +4648,7 @@
 
         const payload = {
           app: 'Sakina',
-          version: '1.1.82',
+          version: '1.1.87',
           exportedAt: new Date().toISOString(),
           storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
           mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
@@ -4750,8 +4750,7 @@
       <h3 id="sakinaBackupTitle" class="sakina-backup-title">🌸 Sauvegarde &amp; Restauration ✨</h3>
       <p id="sakinaBackupSub" class="sakina-backup-sub">Choisissez comment enregistrer ou réinjecter vos données en toute douceur.</p>
       <div id="sakinaBackupExportActions" class="sakina-backup-actions">
-        <button type="button" class="sakina-backup-btn primary" onclick="shareOrSaveSakinaBackup()">📤 Partager (WhatsApp, Telegram, Drive…)</button>
-        <button type="button" class="sakina-backup-btn" onclick="exportAllSakinaData()">⬇️ Télécharger sur l’appareil</button>
+        <button type="button" id="btnDownloadBackup" class="sakina-backup-btn primary" onclick="exportAllSakinaData()">⬇️ Télécharger sur l’appareil</button>
       </div>
       <div id="sakinaBackupImportActions" class="sakina-backup-actions" style="display:none;">
         <button type="button" class="sakina-backup-btn primary" onclick="triggerImportSakinaData()">⬆️ Choisir un fichier de sauvegarde</button>
@@ -4761,6 +4760,30 @@
   </div>
 
   <script>
+    
+    function showSakinaJsonFallback(jsonStr) {
+      const box = document.getElementById('sakinaBackupJsonFallback');
+      const ta = document.getElementById('sakinaBackupJsonText');
+      const lbl = document.getElementById('sakinaBackupJsonLabel');
+      const lang = (typeof getCurrentLangSafe === 'function') ? getCurrentLangSafe() : 'fr';
+      if (lbl) {
+        lbl.textContent = lang === 'ar'
+          ? 'نسخة JSON (حدّدي النص وانسخيه عند الحاجة):'
+          : (lang === 'en' ? 'JSON backup (select and copy if needed):' : 'Sauvegarde JSON (sélectionnez et copiez si besoin) :');
+        lbl.style.textAlign = lang === 'ar' ? 'right' : 'left';
+      }
+      if (ta) {
+        ta.value = jsonStr;
+        ta.style.display = 'block';
+      }
+      if (box) box.style.display = 'flex';
+    }
+
+    function hideSakinaJsonFallback() {
+      const box = document.getElementById('sakinaBackupJsonFallback');
+      if (box) box.style.display = 'none';
+    }
+
     function openSakinaBackupModal(mode) {
       const backdrop = document.getElementById('sakinaBackupBackdrop');
       const expBox = document.getElementById('sakinaBackupExportActions');
@@ -4768,6 +4791,7 @@
       const sub = document.getElementById('sakinaBackupSub');
       const status = document.getElementById('sakinaBackupStatus');
       if (status) status.textContent = '';
+      if (typeof hideSakinaJsonFallback === 'function') hideSakinaJsonFallback();
       if (mode === 'import') {
         if (expBox) expBox.style.display = 'none';
         if (impBox) impBox.style.display = 'flex';
@@ -4790,7 +4814,7 @@
       const audioDataRaw = typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? localStorage.getItem(RELIEF_AUDIO_STORAGE_KEY) : null;
       const payload = {
         app: 'Sakina',
-        version: '1.1.82',
+        version: '1.1.87',
         exportedAt: new Date().toISOString(),
         storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
         mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
@@ -4801,6 +4825,37 @@
       const pad = n => String(n).padStart(2, '0');
       const filename = `sakina-sauvegarde-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
       return { jsonStr: JSON.stringify(payload, null, 2), filename };
+    }
+
+    
+    async function copySakinaBackupToClipboard() {
+      const statusEl = document.getElementById('sakinaBackupStatus');
+      try {
+        const payload = buildSakinaBackupPayload();
+        const jsonStr = JSON.stringify(payload, null, 2);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(jsonStr);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = jsonStr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        const lang = (typeof getCurrentLangSafe === 'function') ? getCurrentLangSafe() : 'fr';
+        const okMsg = lang === 'ar' ? '✅ تم نسخ النسخة الاحتياطية!' : (lang === 'en' ? '✅ Backup copied to clipboard!' : '✅ Sauvegarde copiée dans le presse-papiers !');
+        if (statusEl) statusEl.textContent = okMsg;
+        if (typeof showBackupStatus === 'function') showBackupStatus(okMsg, false);
+      } catch (e) {
+        const lang = (typeof getCurrentLangSafe === 'function') ? getCurrentLangSafe() : 'fr';
+        const errMsg = lang === 'ar' ? '⚠️ تعذّر النسخ على هذا الجهاز.' : (lang === 'en' ? '⚠️ Unable to copy on this device.' : '⚠️ Impossible de copier sur cet appareil.');
+        if (statusEl) statusEl.textContent = errMsg;
+        try { showSakinaJsonFallback(JSON.stringify(buildSakinaBackupPayload(), null, 2)); } catch (fbErr) {}
+      }
     }
 
     async function shareOrSaveSakinaBackup() {
@@ -4833,9 +4888,26 @@
           }
         }
 
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: getBackupPack().shareTitle,
+              text: jsonStr
+            });
+            if (statusEl) statusEl.textContent = getBackupPack().shareDone;
+            showBackupStatus(getBackupPack().shared, false);
+            return;
+          } catch (txtShareErr) {
+            if (txtShareErr && txtShareErr.name === 'AbortError') {
+              if (statusEl) statusEl.textContent = getBackupPack().shareCancelled;
+              return;
+            }
+          }
+        }
         if (statusEl) {
           statusEl.textContent = getBackupPack().shareUnavailable;
         }
+        try { showSakinaJsonFallback(jsonStr); } catch (fbErr) {}
       } catch (e) {
         if (e && e.name === 'AbortError') {
           if (statusEl) statusEl.textContent = getBackupPack().shareCancelled;
@@ -4862,7 +4934,7 @@
           unreadableJson: "❌ Impossible de lire ce fichier JSON.",
           readError: "❌ Erreur de lecture du fichier.",
           selectFileHint: "Sélectionnez votre sauvegarde enregistrée sur le téléphone ou dans Drive.",
-          shareOrDownloadHint: "Envoyez vers Drive / un dossier choisi ou téléchargez sur l’appareil.",
+          shareOrDownloadHint: "Téléchargez votre sauvegarde sur l’appareil.",
           shareTitle: "Sauvegarde Sakina",
           shareText: "Sauvegarde de l’application Sakina",
           shareDone: "🌸 Partage terminé.",
@@ -4881,7 +4953,7 @@
           unreadableJson: "❌ Unable to read this JSON file.",
           readError: "❌ Error reading file.",
           selectFileHint: "Select your backup saved on your phone or in Drive.",
-          shareOrDownloadHint: "Send to Drive / a chosen folder or download to device.",
+          shareOrDownloadHint: "Download your backup to your device.",
           shareTitle: "Sakina Backup",
           shareText: "Sakina app backup",
           shareDone: "🌸 Sharing complete.",
@@ -4900,7 +4972,7 @@
           unreadableJson: "❌ تعذّر قراءة ملف JSON هذا.",
           readError: "❌ خطأ في قراءة الملف.",
           selectFileHint: "اختري النسخة الاحتياطية المحفوظة على الهاتف أو في Drive.",
-          shareOrDownloadHint: "أرسلي إلى Drive أو مجلد محدد أو نزّلي على الجهاز.",
+          shareOrDownloadHint: "نزّلي النسخة الاحتياطية على جهازك.",
           shareTitle: "نسخة احتياطية لسكينة",
           shareText: "نسخة احتياطية لتطبيق سكينة",
           shareDone: "🌸 اكتملت المشاركة.",
@@ -4914,6 +4986,20 @@
       function getBackupPack() {
         return BACKUP_I18N[getCurrentLangSafe()] || BACKUP_I18N.fr;
       }
+
+      function toLatinDigits(str) {
+        return String(str).replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48))
+                          .replace(/[۰-۹]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48));
+      }
+      function formatDateLatin(dateObj, locale, options) {
+        const useLocale = (locale && String(locale).startsWith('ar')) ? 'ar-SA-u-nu-latn' : locale;
+        try {
+          return toLatinDigits(dateObj.toLocaleDateString(useLocale, options));
+        } catch (e) {
+          return toLatinDigits(dateObj.toLocaleDateString(locale, options));
+        }
+      }
+
 
       const AUDIO_I18N = {
         fr: {
@@ -5305,6 +5391,34 @@
         const unitLabel = lang === 'ar' ? 'يوم' : (lang === 'en' ? 'D' : 'J');
         if (s1) s1.textContent = unitLabel;
         if (s2) s2.textContent = unitLabel;
+
+
+        const copyBackupBtn = document.getElementById('btnCopyBackup');
+        if (copyBackupBtn) {
+          copyBackupBtn.textContent = lang === 'ar'
+            ? '📋 نسخ النسخة الاحتياطية (JSON)'
+            : (lang === 'en' ? '📋 Copy backup (JSON)' : '📋 Copier la sauvegarde (JSON)');
+        }
+
+
+        const dlBackupBtn = document.getElementById('btnDownloadBackup');
+        if (dlBackupBtn) {
+          dlBackupBtn.textContent = lang === 'ar'
+            ? '⬇️ تنزيل على الجهاز'
+            : (lang === 'en' ? '⬇️ Download to device' : '⬇️ Télécharger sur l’appareil');
+        }
+
+
+        document.querySelectorAll('#wuduTitle').forEach(el => {
+          el.textContent = pack.wuduTitle;
+        });
+
+
+        document.querySelectorAll('#calTitle, #todayText, #nextCycleInfo, #historyList, #monthSummary, #notifLeadDays, #notifEndLeadDays, #dhikrCount').forEach(el => {
+          if (el && el.childNodes && el.childNodes.length === 1 && el.childNodes[0].nodeType === 3) {
+            el.textContent = toLatinDigits(el.textContent);
+          }
+        });
 
         // Fix calendar edit button label on language switch
         const calBtn = document.getElementById('calEditToggleBtn');
