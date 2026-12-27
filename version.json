@@ -1,6 +1,6 @@
 {
-  "version": "1.1.78",
-  "versionCode": 16,
-  "apkUrl": "https://mon-site.pages.dev/sakina-1.1.78.apk",
-  "notes": "Version 1.1.78 : bouton Restaurer en bas de la section audio pour rétablir les liens par défaut."
+  "version": "1.1.82",
+  "versionCode": 20,
+  "apkUrl": "https://mon-site.pages.dev/sakina-1.1.82.apk",
+  "notes": "Version 1.1.82 : J -> يوم (AR) / D (EN), boutons Export/Import, 6 onglets du guide et 5 cartes Douaa traduits."
 }
