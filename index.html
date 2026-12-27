@@ -1400,7 +1400,7 @@
       background: #fff7fa;
       border: 1px dashed #e6a8c0;
       border-radius: 14px;
-    }
+     margin-top: 16px;}
     .audio-add-form input {
       width: 100%;
       box-sizing: border-box;
@@ -1556,32 +1556,93 @@
       background: #fff0f6;
       box-shadow: 0 4px 14px rgba(216, 75, 131, 0.18);
     }
-    .audio-item-card audio {
-      width: 100%;
-      height: 38px;
-      margin-top: 6px;
+    /* Lecteur audio rose personnalisé (identique sur Mac, PC et Android) */
+    .sakina-audio-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 8px 12px;
       border-radius: 999px;
-      background-color: #ffe6f0;
-      accent-color: #b92d65;
-      color-scheme: light;
+      background: linear-gradient(90deg, #ffe0ec 0%, #ffd1e4 100%);
+      border: 1.5px solid #f0b2cb;
+      box-shadow: 0 2px 8px rgba(185, 45, 101, 0.12);
     }
-    .audio-item-card audio::-webkit-media-controls-panel {
-      background-color: #ffe6f0;
-      border-radius: 999px;
-    }
-    .audio-item-card audio::-webkit-media-controls-play-button,
-    .audio-item-card audio::-webkit-media-controls-mute-button {
-      background-color: #f8c6d8;
+    .sakina-play-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #d84b83, #b92d65);
+      color: #ffffff;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(185, 45, 101, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .audio-item-card audio::-webkit-media-controls-current-time-display,
-    .audio-item-card audio::-webkit-media-controls-time-remaining-display {
-      color: #7d244b;
+    .sakina-play-btn:active {
+      transform: scale(0.94);
+    }
+    .sakina-time {
+      flex-shrink: 0;
+      font-size: 0.78rem;
       font-weight: 700;
-      text-shadow: none;
+      color: #7d244b;
+      font-variant-numeric: tabular-nums;
+      min-width: 72px;
+      text-align: center;
     }
-    .audio-item-card audio::-webkit-media-controls-timeline {
-      accent-color: #b92d65;
+    .sakina-seek {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(185, 45, 101, 0.2);
+      outline: none;
+      cursor: pointer;
+      min-width: 40px;
+    }
+    .sakina-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #b92d65;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(125, 36, 75, 0.35);
+      cursor: pointer;
+    }
+    .sakina-seek::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #b92d65;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(125, 36, 75, 0.35);
+      cursor: pointer;
+    }
+    .sakina-mute-btn {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #f0b2cb;
+      background: #fff0f6;
+      color: #8f2d56;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .audio-item-card audio.sakina-hidden-audio {
+      display: none !important;
     }
 
   
@@ -2215,22 +2276,27 @@
 
         <!-- Sous-rubrique 2 : Sons doux / Flux externes MP3 & audio -->
         <div id="reliefPanelAudio" class="relief-panel">
+          
+          <div class="audio-play-all-bar">
+            <button type="button" id="reliefPlayAllBtn" class="audio-play-all-btn" onclick="togglePlayAllReliefAudio()">▶️ Tout écouter</button>
+          </div>
+          <div id="reliefAudioList"></div>
+
           <div class="audio-add-form">
             <input type="text" id="reliefAudioTitleInput" placeholder="Titre (ex. Doua douce, Nasheed sans musique...)" />
             <input type="url" id="reliefAudioUrlInput" placeholder="Lien externe MP3 / Opus / OGG (https://...)" />
             <button type="button" class="btn btn-primary btn-sm" onclick="addReliefAudioLink()">➕ Ajouter ce lien audio</button>
           </div>
-          <div class="audio-play-all-bar">
-            <button type="button" id="reliefPlayAllBtn" class="audio-play-all-btn" onclick="togglePlayAllReliefAudio()">▶️ Tout écouter</button>
+          <div class="audio-restore-bar" style="margin-top: 12px; text-align: center;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="restoreDefaultReliefAudioLinks()">♻️ Restaurer</button>
           </div>
-          <div id="reliefAudioList"></div>
         </div>
       </div>
     </section>
 
     <footer class="app-footer" id="appFooter">
-      <div>Sakina • 1.1.66</div>
-      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.66" aria-label="Envoyer un e-mail à propos de l'application Sakina" title="Envoyer un e-mail à propos de l'application Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
+      <div>Sakina • 1.1.78</div>
+      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.78" aria-label="Envoyer un e-mail à propos de l'application Sakina" title="Envoyer un e-mail à propos de l'application Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
     </footer>
   </div>
 
@@ -2255,7 +2321,7 @@
 
   <script>
     // --- Configuration mise à jour automatique ---
-    const CURRENT_VERSION_CODE = 4;
+    const CURRENT_VERSION_CODE = 16;
     const UPDATE_VERSION_URL = "https://mon-site.pages.dev/version.json";
 
     const STORAGE_KEY = 'sakinah_app_data_v19';
@@ -4181,24 +4247,32 @@
   </script>
 
   <script>
-    const RELIEF_AUDIO_STORAGE_KEY = 'sakina_relief_audio_links_v3';
+    const RELIEF_AUDIO_STORAGE_KEY = 'sakina_relief_audio_links_v5';
 
     const DEFAULT_RELIEF_AUDIO_LINKS = [
       {
-        title: "🤲 Sourate Al-Ikhlas (112) — Apaisement",
-        url: "https://server8.mp3quran.net/afs/112.mp3"
+        title: "📖 Sourat Arrahman",
+        url: "https://archive.org/download/surat-arrahman/Surat-arrahman.opus"
       },
       {
-        title: "🌙 Sourate Al-Falaq (113) — Protection",
-        url: "https://server8.mp3quran.net/afs/113.mp3"
+        title: "✨ Noms d'Allah",
+        url: "https://archive.org/download/asmaa-allah/Asmaa-ALLAH.opus"
       },
       {
-        title: "✨ Sourate An-Naas (114) — Sérénité",
-        url: "https://server8.mp3quran.net/afs/114.mp3"
+        title: "🤲 Douaa Guérison",
+        url: "https://archive.org/download/douaa-guerison/Douaa-guerison.opus"
       },
       {
-        title: "📖 Sourate Al-Fatiha (1) — Ouverture & calme",
-        url: "https://server8.mp3quran.net/afs/001.mp3"
+        title: "🌿 Remède divin",
+        url: "https://archive.org/download/remede-divin/Remede-%20divin.opus"
+      },
+      {
+        title: "🕊️ Inna Al-Hayat",
+        url: "https://archive.org/download/inna-alhayat/Inna-alhayat.opus"
+      },
+      {
+        title: "🌙 Douaa divers",
+        url: "https://archive.org/download/douaa-divers/Douaa-Divers.opus"
       }
     ];
 
@@ -4320,11 +4394,92 @@
         head.appendChild(actions);
 
         const audioEl = document.createElement('audio');
-        audioEl.controls = true;
+        audioEl.controls = false;
         audioEl.preload = 'none';
         audioEl.src = item.url;
+        audioEl.className = 'sakina-hidden-audio';
         audioEl.dataset.index = String(index);
+
+        const player = document.createElement('div');
+        player.className = 'sakina-audio-player';
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'sakina-play-btn';
+        playBtn.textContent = '▶';
+        playBtn.setAttribute('aria-label', 'Lire ou mettre en pause');
+
+        const timeLabel = document.createElement('span');
+        timeLabel.className = 'sakina-time';
+        timeLabel.textContent = '0:00 / 0:00';
+
+        const seekBar = document.createElement('input');
+        seekBar.type = 'range';
+        seekBar.className = 'sakina-seek';
+        seekBar.min = '0';
+        seekBar.max = '100';
+        seekBar.value = '0';
+        seekBar.step = '0.1';
+        seekBar.setAttribute('aria-label', 'Progression audio');
+
+        const muteBtn = document.createElement('button');
+        muteBtn.type = 'button';
+        muteBtn.className = 'sakina-mute-btn';
+        muteBtn.textContent = '🔊';
+        muteBtn.setAttribute('aria-label', 'Couper ou activer le son');
+
+        const fmtTime = (sec) => {
+          if (!Number.isFinite(sec) || sec < 0) return '0:00';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return m + ':' + (s < 10 ? '0' : '') + s;
+        };
+
+        const updateSeekBg = (pct) => {
+          const clamped = Math.max(0, Math.min(100, pct));
+          seekBar.style.background = `linear-gradient(90deg, #b92d65 ${clamped}%, rgba(185,45,101,0.2) ${clamped}%)`;
+        };
+        updateSeekBg(0);
+
+        playBtn.onclick = () => {
+          if (audioEl.paused) {
+            audioEl.play().catch(() => {});
+          } else {
+            audioEl.pause();
+          }
+        };
+
+        muteBtn.onclick = () => {
+          audioEl.muted = !audioEl.muted;
+          muteBtn.textContent = audioEl.muted ? '🔇' : '🔊';
+        };
+
+        seekBar.addEventListener('input', () => {
+          if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+            const pct = parseFloat(seekBar.value) || 0;
+            audioEl.currentTime = (pct / 100) * audioEl.duration;
+            updateSeekBg(pct);
+          }
+        });
+
+        audioEl.addEventListener('loadedmetadata', () => {
+          timeLabel.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(audioEl.duration);
+        });
+
+        audioEl.addEventListener('timeupdate', () => {
+          const dur = audioEl.duration;
+          const pct = (Number.isFinite(dur) && dur > 0) ? (audioEl.currentTime / dur) * 100 : 0;
+          seekBar.value = String(pct);
+          updateSeekBg(pct);
+          timeLabel.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(dur);
+        });
+
+        audioEl.addEventListener('pause', () => {
+          playBtn.textContent = '▶';
+        });
+
         audioEl.addEventListener('play', () => {
+          playBtn.textContent = '⏸';
           document.querySelectorAll('#reliefAudioList audio').forEach(a => {
             if (a !== audioEl && !a.paused) a.pause();
           });
@@ -4334,7 +4489,11 @@
           currentPlayingAllIndex = index;
           syncPlayAllBtn();
         });
+
         audioEl.addEventListener('ended', () => {
+          playBtn.textContent = '▶';
+          seekBar.value = '0';
+          updateSeekBg(0);
           if (isPlayingAllMode) {
             const audios = Array.from(document.querySelectorAll('#reliefAudioList audio'));
             const next = audios[index + 1];
@@ -4355,7 +4514,13 @@
           }
         });
 
+        player.appendChild(playBtn);
+        player.appendChild(timeLabel);
+        player.appendChild(seekBar);
+        player.appendChild(muteBtn);
+
         card.appendChild(head);
+        card.appendChild(player);
         card.appendChild(audioEl);
 
         if (editingReliefAudioIndex === index) {
@@ -4429,6 +4594,16 @@
       if (editingReliefAudioIndex === index) editingReliefAudioIndex = null;
       renderReliefAudioList();
     }
+      function restoreDefaultReliefAudioLinks() {
+        if (!confirm('Restaurer les liens audio par défaut ? Vos modifications locales seront remplacées.')) return;
+        const defaults = DEFAULT_RELIEF_AUDIO_LINKS.map(item => ({ ...item }));
+        saveReliefAudioLinks(defaults);
+        editingReliefAudioIndex = null;
+        isPlayingAllMode = false;
+        currentPlayingAllIndex = -1;
+        syncPlayAllBtn();
+        renderReliefAudioList();
+      }
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', renderReliefAudioList);
@@ -4471,7 +4646,7 @@
 
         const payload = {
           app: 'Sakina',
-          version: '1.1.66',
+          version: '1.1.78',
           exportedAt: new Date().toISOString(),
           storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
           mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
@@ -4613,7 +4788,7 @@
       const audioDataRaw = typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? localStorage.getItem(RELIEF_AUDIO_STORAGE_KEY) : null;
       const payload = {
         app: 'Sakina',
-        version: '1.1.66',
+        version: '1.1.78',
         exportedAt: new Date().toISOString(),
         storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
         mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
@@ -4632,42 +4807,41 @@
         const { jsonStr, filename } = buildSakinaBackupPayload();
 
         if (navigator.share && typeof File !== 'undefined') {
-          const fileBlob = new Blob([jsonStr], { type: 'application/octet-stream' });
-          const file = new File([fileBlob], filename, { type: 'application/octet-stream' });
-          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              title: 'Sauvegarde Sakina',
-              text: 'Sauvegarde de l’application Sakina',
-              files: [file]
-            });
-            if (statusEl) statusEl.textContent = '🌸 Partage terminé.';
-            showBackupStatus('🌸 Sauvegarde partagée.', false);
-            return;
+          const mimeTypes = ['application/octet-stream', 'text/plain'];
+          for (const mime of mimeTypes) {
+            try {
+              const fileBlob = new Blob([jsonStr], { type: mime });
+              const file = new File([fileBlob], filename, { type: mime });
+              if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  title: 'Sauvegarde Sakina',
+                  text: 'Sauvegarde de l’application Sakina',
+                  files: [file]
+                });
+                if (statusEl) statusEl.textContent = '🌸 Partage terminé.';
+                showBackupStatus('🌸 Sauvegarde partagée.', false);
+                return;
+              }
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') {
+                if (statusEl) statusEl.textContent = 'Partage annulé.';
+                return;
+              }
+            }
           }
         }
 
-        if (navigator.share) {
-          await navigator.share({
-            title: 'Sauvegarde Sakina',
-            text: jsonStr
-          });
-          if (statusEl) statusEl.textContent = '🌸 Texte de sauvegarde partagé.';
-          return;
+        if (statusEl) {
+          statusEl.textContent = '⚠️ Partage de fichier indisponible ici. Utilisez « Télécharger sur l’appareil », puis partagez depuis Fichiers.';
         }
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(jsonStr);
-          if (statusEl) statusEl.textContent = '📋 Sauvegarde copiée dans le presse-papiers.';
-          return;
-        }
-
-        if (statusEl) statusEl.textContent = '⚠️ Partage non disponible ici. Utilisez « Télécharger sur l’appareil ».';
       } catch (e) {
         if (e && e.name === 'AbortError') {
           if (statusEl) statusEl.textContent = 'Partage annulé.';
           return;
         }
-        if (statusEl) statusEl.textContent = '⚠️ Impossible d’ouvrir le menu de partage sur cet appareil.';
+        if (statusEl) {
+          statusEl.textContent = '⚠️ Impossible d’ouvrir le menu de partage sur cet appareil. Utilisez « Télécharger sur l’appareil ».';
+        }
       }
     }
   </script>
