@@ -1827,6 +1827,1011 @@
       min-height: 18px;
     }
 
+  
+    /* --- Top Theme Pill (Day/Night + Color Palette) --- */
+    .sakina-theme-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 6px 0 10px;
+      position: relative;
+      z-index: 60;
+    }
+    .sakina-theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    .sakina-mode-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sakina-mode-btn.active {
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px var(--primary);
+      transform: scale(1.04);
+    }
+    .sakina-theme-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--card-border);
+      margin: 0 4px;
+    }
+    .sakina-palette-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 4px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .sakina-palette-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+      display: inline-block;
+    }
+    .sakina-palette-caret {
+      font-size: 0.65rem;
+      opacity: 0.75;
+    }
+    .sakina-palette-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 230px;
+      padding: 8px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 999;
+    }
+    .sakina-palette-menu.open {
+      display: flex;
+    }
+    .sakina-palette-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: start;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .sakina-palette-opt:hover {
+      background: var(--primary-soft);
+    }
+    .sakina-palette-opt.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .sakina-palette-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    /* 6 Palettes (Day defaults) */
+    body[data-palette="rose"] {
+      --bg-gradient: linear-gradient(145deg, #fff6f8 0%, #f9efff 45%, #fff8f0 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: #f3cfe0;
+      --primary: #d84b8a;
+      --primary-dark: #a92d66;
+      --primary-soft: #ffe3f0;
+      --shadow: 0 12px 30px rgba(196, 68, 127, 0.14);
+    }
+    body[data-palette="slate"] {
+      --bg-gradient: linear-gradient(145deg, #eef4f8 0%, #e4edf5 50%, #f4f7fa 100%);
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: #c5d6e4;
+      --primary: #1b6ca8;
+      --primary-dark: #0f446e;
+      --primary-soft: #dcecf8;
+      --shadow: 0 12px 30px rgba(15, 68, 110, 0.14);
+    }
+    body[data-palette="sage"] {
+      --bg-gradient: linear-gradient(145deg, #eef7f2 0%, #e3f2eb 50%, #f5faf7 100%);
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: #bfe0d1;
+      --primary: #118a62;
+      --primary-dark: #095c41;
+      --primary-soft: #d7f2e8;
+      --shadow: 0 12px 30px rgba(9, 92, 65, 0.14);
+    }
+    body[data-palette="terracotta"] {
+      --bg-gradient: linear-gradient(145deg, #fdf2ed 0%, #fae7df 50%, #fff7f2 100%);
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: #ecc8b8;
+      --primary: #d45b38;
+      --primary-dark: #9c381b;
+      --primary-soft: #fbe3d9;
+      --shadow: 0 12px 30px rgba(156, 56, 27, 0.14);
+    }
+    body[data-palette="amber"] {
+      --bg-gradient: linear-gradient(145deg, #faf4ea 0%, #f3e8d6 50%, #fcf8f2 100%);
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: #e4d1b4;
+      --primary: #a36a2e;
+      --primary-dark: #6f4418;
+      --primary-soft: #f5e6d0;
+      --shadow: 0 12px 30px rgba(111, 68, 24, 0.14);
+    }
+    body[data-palette="violet"] {
+      --bg-gradient: linear-gradient(145deg, #f2f1fe 0%, #e7e5fc 50%, #f8f7ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: #cec9f8;
+      --primary: #574ae2;
+      --primary-dark: #382cb0;
+      --primary-soft: #e4e1fc;
+      --shadow: 0 12px 30px rgba(56, 44, 176, 0.14);
+    }
+    body[data-palette="sidi"] {
+      --bg-gradient: linear-gradient(145deg, #eef6ff 0%, #e2f0ff 50%, #f5faff 100%);
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: #bcd9f7;
+      --primary: #1479e6;
+      --primary-dark: #0a4f9e;
+      --primary-soft: #d9ecff;
+      --shadow: 0 12px 30px rgba(10, 79, 158, 0.14);
+    }
+
+    /* Dark / Night Mode overrides */
+    body.dark-mode {
+      --card-bg: rgba(22, 28, 38, 0.94);
+      --text-main: #eef3f8;
+      --text-muted: #b5c3d1;
+    }
+    body.dark-mode[data-palette="rose"], body.dark-mode:not([data-palette]) {
+      --bg-gradient: linear-gradient(145deg, #1b1118 0%, #140f1d 55%, #1d1218 100%);
+      --card-border: #4d263a;
+      --primary: #ec6aa3;
+      --primary-dark: #b83a72;
+      --primary-soft: rgba(236, 106, 163, 0.18);
+    }
+    body.dark-mode[data-palette="slate"] {
+      --bg-gradient: linear-gradient(145deg, #0b131d 0%, #0f1c29 55%, #091018 100%);
+      --card-border: #27445c;
+      --primary: #3998db;
+      --primary-dark: #156ca8;
+      --primary-soft: rgba(57, 152, 219, 0.2);
+    }
+    body.dark-mode[data-palette="sage"] {
+      --bg-gradient: linear-gradient(145deg, #0c1a15 0%, #10241d 55%, #08130f 100%);
+      --card-border: #235242;
+      --primary: #24b887;
+      --primary-dark: #0f855d;
+      --primary-soft: rgba(36, 184, 135, 0.2);
+    }
+    body.dark-mode[data-palette="terracotta"] {
+      --bg-gradient: linear-gradient(145deg, #1d110d 0%, #261611 55%, #140c09 100%);
+      --card-border: #593226;
+      --primary: #eb7854;
+      --primary-dark: #b84a28;
+      --primary-soft: rgba(235, 120, 84, 0.2);
+    }
+    body.dark-mode[data-palette="amber"] {
+      --bg-gradient: linear-gradient(145deg, #1a140e 0%, #241b12 55%, #120e09 100%);
+      --card-border: #523e27;
+      --primary: #cf924c;
+      --primary-dark: #996122;
+      --primary-soft: rgba(207, 146, 76, 0.2);
+    }
+    body.dark-mode[data-palette="violet"] {
+      --bg-gradient: linear-gradient(145deg, #121024 0%, #191633 55%, #0d0b1a 100%);
+      --card-border: #39326e;
+      --primary: #7d6ff7;
+      --primary-dark: #5343d6;
+      --primary-soft: rgba(125, 111, 247, 0.2);
+    }
+    body.dark-mode[data-palette="sidi"] {
+      --bg-gradient: linear-gradient(145deg, #0b1524 0%, #0f1f36 55%, #08101c 100%);
+      --card-border: #234773;
+      --primary: #3b98ff;
+      --primary-dark: #156fd4;
+      --primary-soft: rgba(59, 152, 255, 0.2);
+    }
+    body.dark-mode .sakina-theme-pill {
+      background: rgba(20, 27, 38, 0.94);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    body.dark-mode .card,
+    body.dark-mode .social-card,
+    body.dark-mode .faq-item,
+    body.dark-mode .wudu-mini-card,
+    body.dark-mode .ritual-step-card,
+    body.dark-mode .relief-dua-item,
+    body.dark-mode .audio-item-card,
+    body.dark-mode .backup-box,
+    body.dark-mode .sakina-backup-modal {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-color: var(--card-border);
+    }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background: rgba(15, 21, 30, 0.9);
+      color: var(--text-main);
+      border-color: var(--card-border);
+    }
+
+  
+    /* --- Single-line Top Row & Harmonized Night/Palette Styling --- */
+    .sakina-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px;
+      position: relative;
+      z-index: 80;
+      direction: ltr;
+      flex-wrap: nowrap;
+    }
+    .sakina-top-row .lang-bar {
+      margin: 0;
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sakina-top-row .lang-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .sakina-top-row .lang-btn {
+      white-space: nowrap;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+    .sakina-top-row .sakina-theme-bar {
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .sakina-top-row .sakina-theme-pill {
+      padding: 3px 6px;
+      gap: 2px;
+    }
+    .sakina-top-row .sakina-mode-btn {
+      width: 26px;
+      height: 26px;
+      font-size: 0.9rem;
+    }
+    .sakina-top-row .sakina-palette-dot {
+      width: 18px;
+      height: 18px;
+    }
+    .sakina-top-row .sakina-palette-menu {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+
+    /* Dark Mode: fix washed-out pastel cards, header, and numbers */
+    body.dark-mode header {
+      background: linear-gradient(145deg, rgba(28, 34, 48, 0.96), rgba(38, 28, 46, 0.96)) !important;
+      border-color: var(--card-border) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+    }
+    body.dark-mode header h1 {
+      color: var(--text-main) !important;
+      -webkit-text-fill-color: var(--text-main) !important;
+    }
+    body.dark-mode header p,
+    body.dark-mode .card h2,
+    body.dark-mode .card h3,
+    body.dark-mode .section-title,
+    body.dark-mode #calTitle,
+    body.dark-mode #todayText {
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .lang-bar {
+      background: rgba(20, 27, 38, 0.94) !important;
+      border-color: var(--card-border) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+    body.dark-mode .lang-btn {
+      color: var(--text-muted) !important;
+    }
+    body.dark-mode .lang-btn.active {
+      background: var(--primary-soft) !important;
+      color: var(--text-main) !important;
+      border-color: var(--primary) !important;
+    }
+    body.dark-mode .stat-card,
+    body.dark-mode .summary-pill,
+    body.dark-mode .legend-item,
+    body.dark-mode .cycle-pill,
+    body.dark-mode [class*="stat-box"],
+    body.dark-mode [class*="kpi"] {
+      background: rgba(28, 35, 48, 0.92) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .stat-value,
+    body.dark-mode .stat-number,
+    body.dark-mode .stat-card strong,
+    body.dark-mode .stat-card .num {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode .stat-label,
+    body.dark-mode .stat-card span,
+    body.dark-mode .legend-item {
+      color: var(--text-muted) !important;
+    }
+    body.dark-mode .btn-soft,
+    body.dark-mode .chip,
+    body.dark-mode .pill-soft {
+      background: rgba(34, 42, 58, 0.9) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .sakina-palette-menu {
+      background: #141c28 !important;
+      border-color: var(--card-border) !important;
+      color: #eef3f8 !important;
+    }
+    body.dark-mode .sakina-palette-opt {
+      color: #eef3f8 !important;
+    }
+    body.dark-mode .sakina-palette-opt:hover,
+    body.dark-mode .sakina-palette-opt.active {
+      background: var(--primary-soft) !important;
+      color: #ffffff !important;
+    }
+
+    /* Palette accent synchronization for primary buttons & badges */
+    body[data-palette]:not([data-palette="rose"]) .btn-primary,
+    body[data-palette]:not([data-palette="rose"]) .sakina-backup-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      border-color: var(--primary-dark) !important;
+    }
+
+  
+    .sakina-top-row .lang-bar {
+      flex: 0 0 auto !important;
+      width: fit-content !important;
+      justify-content: center !important;
+      padding: 2px 3px !important;
+      gap: 2px !important;
+    }
+    .sakina-top-row .lang-btn {
+      padding: 4px 7px !important;
+      font-size: 0.72rem !important;
+    }
+    .sakina-top-row .sakina-theme-pill {
+      padding: 2px 5px !important;
+      gap: 2px !important;
+    }
+    .sakina-top-row .sakina-mode-btn {
+      width: 24px !important;
+      height: 24px !important;
+      font-size: 0.84rem !important;
+    }
+    .sakina-top-row .sakina-palette-dot {
+      width: 16px !important;
+      height: 16px !important;
+    }
+
+    /* Deep Dark Mode for ALL remaining white/cream cards, alerts, dhikr box, and bottom nav */
+    body.dark-mode .bottom-nav {
+      background: rgba(18, 23, 34, 0.96) !important;
+      border-color: var(--card-border) !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+    }
+    body.dark-mode .nav-btn {
+      color: var(--text-muted) !important;
+    }
+    body.dark-mode .nav-btn.active {
+      background: var(--primary-soft) !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode .quote-box,
+    body.dark-mode .sweet-box,
+    body.dark-mode .note-box,
+    body.dark-mode .dhikr-box,
+    body.dark-mode .dhikr-card,
+    body.dark-mode .dhikr-display,
+    body.dark-mode .alert-box,
+    body.dark-mode .alert-card,
+    body.dark-mode .reminder-box,
+    body.dark-mode .cycle-alert-box,
+    body.dark-mode .period-alert-box,
+    body.dark-mode .info-box,
+    body.dark-mode .soft-box,
+    body.dark-mode [class*="quote"],
+    body.dark-mode [class*="dhikr-counter"],
+    body.dark-mode [class*="alert-setting"] {
+      background: rgba(27, 34, 48, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .quote-box *,
+    body.dark-mode .sweet-box *,
+    body.dark-mode .dhikr-box *,
+    body.dark-mode .alert-box * {
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .select-pill,
+    body.dark-mode .picker-box,
+    body.dark-mode .day-picker,
+    body.dark-mode .stepper-box,
+    body.dark-mode .notif-box,
+    body.dark-mode .notif-card,
+    body.dark-mode .notif-row,
+    body.dark-mode .setting-box,
+    body.dark-mode .settings-card {
+      background: rgba(24, 30, 44, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode select.form-control,
+    body.dark-mode .select-box,
+    body.dark-mode .lead-select,
+    body.dark-mode [id*="notif"] select,
+    body.dark-mode [id*="alert"] select,
+    body.dark-mode [id*="Lead"] {
+      background: #141b28 !important;
+      color: #ffffff !important;
+      border-color: var(--card-border) !important;
+    }
+    body.dark-mode [style*="background: linear-gradient(145deg, #fff8e6"],
+    body.dark-mode [style*="background:#fff"],
+    body.dark-mode [style*="background: #fff"],
+    body.dark-mode [style*="background:rgba(255,255,255"],
+    body.dark-mode [style*="background: rgba(255, 255, 255"] {
+      background: rgba(27, 34, 48, 0.95) !important;
+      color: var(--text-main) !important;
+    }
+
+  
+    /* --- Comprehensive Dark Mode across ALL tabs (Home, Agenda, Guide, Calm, Modals) --- */
+    body.dark-mode .drag-hint {
+      background: rgba(34, 41, 58, 0.92) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .cal-edit-toggle-btn {
+      background: rgba(30, 37, 52, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode #calGrid > div,
+    body.dark-mode #calGrid > button,
+    body.dark-mode .cal-day {
+      background: rgba(24, 30, 44, 0.94) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode #calGrid > div *,
+    body.dark-mode #calGrid > button *,
+    body.dark-mode .cal-day * {
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .guide-box,
+    body.dark-mode .guide-card,
+    body.dark-mode .guide-banner,
+    body.dark-mode .guide-intro {
+      background: rgba(26, 33, 47, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .guide-box *,
+    body.dark-mode .guide-card *,
+    body.dark-mode .guide-banner *,
+    body.dark-mode .guide-intro *,
+    body.dark-mode .ritual-list li,
+    body.dark-mode .ritual-list li * {
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .guide-nav-btn,
+    body.dark-mode .relief-subtab,
+    body.dark-mode .filter-pill,
+    body.dark-mode .guide-filter-btn,
+    body.dark-mode [id*="guide"] button:not(.btn-primary):not(.active),
+    body.dark-mode [id*="faq"] button:not(.btn-primary):not(.active) {
+      background: rgba(25, 31, 45, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .guide-nav-btn.active,
+    body.dark-mode .relief-subtab.active {
+      background: var(--primary-soft) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode .faq-item,
+    body.dark-mode .faq-question,
+    body.dark-mode .faq-answer,
+    body.dark-mode .wudu-subcard,
+    body.dark-mode .wudu-step-card,
+    body.dark-mode .ghusl-step-card {
+      background: rgba(25, 32, 46, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .app-footer {
+      color: var(--text-muted) !important;
+    }
+    body.dark-mode .app-footer a {
+      color: var(--text-main) !important;
+    }
+
+  
+    /* --- Deep Dark Mode Final Sweep (1.1.99) --- */
+    body.dark-mode .sparkle-card,
+    body.dark-mode .alert-field-box,
+    body.dark-mode .num-j-wrap,
+    body.dark-mode .ms-item,
+    body.dark-mode .social-hero,
+    body.dark-mode .social-card,
+    body.dark-mode .audio-item-card,
+    body.dark-mode .sakina-audio-player,
+    body.dark-mode .apk-note-box,
+    body.dark-mode .notif-banner,
+    body.dark-mode .notif-log-item,
+    body.dark-mode .brush {
+      background: rgba(25, 31, 45, 0.96) !important;
+      background-image: none !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .sparkle-card *,
+    body.dark-mode .alert-field-box *,
+    body.dark-mode .num-j-wrap *,
+    body.dark-mode .ms-item *,
+    body.dark-mode .social-hero *,
+    body.dark-mode .social-card *,
+    body.dark-mode .audio-item-card *,
+    body.dark-mode .sakina-audio-player * {
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .ms-item strong,
+    body.dark-mode .ms-item .ms-val,
+    body.dark-mode .ms-item [class*="val"],
+    body.dark-mode .ms-item [class*="count"] {
+      color: var(--primary) !important;
+      -webkit-text-fill-color: var(--primary) !important;
+    }
+    body.dark-mode .relief-dua-item p,
+    body.dark-mode .relief-dua-item span,
+    body.dark-mode .relief-dua-item small,
+    body.dark-mode .relief-dua-item em,
+    body.dark-mode .relief-dua-item div,
+    body.dark-mode .guide-box p,
+    body.dark-mode .guide-box span,
+    body.dark-mode .guide-box small,
+    body.dark-mode .guide-box em,
+    body.dark-mode .faq-answer,
+    body.dark-mode .faq-item p,
+    body.dark-mode .faq-item div {
+      color: #e6edf5 !important;
+      -webkit-text-fill-color: #e6edf5 !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode .audio-item-card input,
+    body.dark-mode .audio-item-card textarea,
+    body.dark-mode .audio-item-card select,
+    body.dark-mode .sakina-audio-player input[type="range"] {
+      background: #141b28 !important;
+      color: #ffffff !important;
+      border-color: var(--card-border) !important;
+    }
+    body.dark-mode .btn-mint,
+    body.dark-mode .btn-lavender,
+    body.dark-mode .btn-secondary,
+    body.dark-mode [class*="restore"],
+    body.dark-mode button[onclick*="reset"],
+    body.dark-mode button[onclick*="restore"] {
+      background: rgba(34, 42, 58, 0.96) !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border-color: var(--card-border) !important;
+    }
+    body.dark-mode .sakina-audio-player .sakina-play-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode .sakina-audio-player .sakina-mute-btn {
+      background: rgba(36, 44, 62, 0.95) !important;
+      color: #ffffff !important;
+      border-color: var(--card-border) !important;
+    }
+
+  
+    /* --- Final Dark Mode Sweep (1.1.99): audio-add-form, audio edit/delete buttons, social tags --- */
+    body.dark-mode .audio-add-form,
+    body.dark-mode .audio-edit-inline {
+      background: rgba(25, 31, 45, 0.96) !important;
+      background-image: none !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-mode .audio-edit-btn,
+    body.dark-mode .audio-delete-btn,
+    body.dark-mode .audio-item-card button:not(.sakina-play-btn) {
+      background: rgba(36, 44, 62, 0.96) !important;
+      background-image: none !important;
+      border-color: var(--card-border) !important;
+      color: #f3f6fa !important;
+      -webkit-text-fill-color: #f3f6fa !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode .social-tag,
+    body.dark-mode .social-card .social-tag,
+    body.dark-mode .social-card.lav .social-tag,
+    body.dark-mode .social-card.mint .social-tag,
+    body.dark-mode .social-card.gold .social-tag,
+    body.dark-mode .badge,
+    body.dark-mode .badge-pink,
+    body.dark-mode .badge-mint {
+      background: rgba(42, 48, 66, 0.96) !important;
+      background-image: none !important;
+      border: 1px solid var(--card-border) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode .social-card.lav .social-tag {
+      border-color: rgba(122, 90, 248, 0.55) !important;
+    }
+    body.dark-mode .social-card.mint .social-tag {
+      border-color: rgba(31, 157, 114, 0.55) !important;
+    }
+    body.dark-mode .social-card.gold .social-tag {
+      border-color: rgba(184, 123, 20, 0.55) !important;
+    }
+
+  
+    /* --- Dark Mode for Modals & Pop-ups (1.1.99) --- */
+    body.dark-mode .rose-popup-card {
+      background: linear-gradient(145deg, rgba(28, 22, 38, 0.98) 0%, rgba(20, 26, 38, 0.98) 100%) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65) !important;
+    }
+    body.dark-mode .rose-popup-badge {
+      background: rgba(34, 42, 58, 0.96) !important;
+      color: #ffffff !important;
+      border-color: var(--primary) !important;
+    }
+    body.dark-mode .rose-popup-step-title,
+    body.dark-mode .rose-popup-text {
+      color: #f3f6fa !important;
+      -webkit-text-fill-color: #f3f6fa !important;
+    }
+    body.dark-mode .rose-popup-illus-wrap {
+      background: linear-gradient(145deg, rgba(34, 42, 58, 0.95) 0%, rgba(24, 30, 44, 0.95) 100%) !important;
+      border-color: var(--card-border) !important;
+    }
+    body.dark-mode .cycle-avg-modal {
+      background: rgba(22, 28, 38, 0.98) !important;
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65) !important;
+    }
+    body.dark-mode .cycle-avg-modal *,
+    body.dark-mode .sakina-backup-modal *,
+    body.dark-mode .sakina-backup-title,
+    body.dark-mode .sakina-backup-sub,
+    body.dark-mode .sakina-backup-status {
+      color: #f3f6fa !important;
+      -webkit-text-fill-color: #f3f6fa !important;
+    }
+    body.dark-mode .sakina-backup-modal {
+      background: radial-gradient(circle at 12% 14%, rgba(236, 106, 163, 0.14), transparent 46%),
+                  linear-gradient(155deg, #171e2b 0%, #1d1828 100%) !important;
+      border-color: var(--card-border) !important;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65) !important;
+    }
+    body.dark-mode .sakina-backup-btn:not(.primary),
+    body.dark-mode .sakina-backup-close,
+    body.dark-mode .cycle-avg-modal button:not(.btn-primary) {
+      background: rgba(34, 42, 58, 0.96) !important;
+      border-color: var(--card-border) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+    body.dark-mode .sakina-backup-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      border-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+  
+    /* --- Universal Palette Synchronization (Day & Night, All 7 Palettes) --- */
+    .btn-primary,
+    .btn-mint,
+    .btn-lavender,
+    .update-banner-btn,
+    .cal-edit-toggle-btn.is-editing,
+    .relief-subtab.active,
+    .audio-play-all-btn,
+    .guide-nav-btn.active,
+    .sakina-backup-btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      border-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    .sakina-play-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    .sakina-seek::-webkit-slider-thumb {
+      background: var(--primary) !important;
+    }
+    .sakina-seek::-moz-range-thumb {
+      background: var(--primary) !important;
+    }
+
+    .audio-item-card.is-playing-now {
+      border-color: var(--primary) !important;
+      background: var(--primary-soft) !important;
+    }
+
+    .cal-edit-toggle-btn,
+    .audio-edit-btn,
+    .sakina-mute-btn,
+    .sakina-backup-close {
+      border-color: var(--card-border) !important;
+      color: var(--text-main) !important;
+    }
+
+    body:not(.dark-mode) .cal-edit-toggle-btn,
+    body:not(.dark-mode) .audio-edit-btn,
+    body:not(.dark-mode) .sakina-mute-btn,
+    body:not(.dark-mode) .sakina-backup-close {
+      background: var(--primary-soft) !important;
+    }
+
+    body.dark-mode .cal-edit-toggle-btn,
+    body.dark-mode .audio-edit-btn,
+    body.dark-mode .sakina-mute-btn,
+    body.dark-mode .sakina-backup-close {
+      background: rgba(34, 42, 58, 0.96) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    body.dark-mode .relief-subtab:not(.active),
+    body.dark-mode .guide-nav-btn:not(.active) {
+      background: rgba(25, 31, 45, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: #e6edf5 !important;
+      -webkit-text-fill-color: #e6edf5 !important;
+    }
+
+    body.dark-mode .relief-subtab.active,
+    body.dark-mode .guide-nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    body.dark-mode .audio-item-card.is-playing-now {
+      border-color: var(--primary) !important;
+      background: rgba(34, 44, 62, 0.98) !important;
+    }
+
+    body.dark-mode .sakina-audio-player .sakina-play-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    body.dark-mode .sakina-audio-player .sakina-mute-btn {
+      background: rgba(36, 44, 62, 0.96) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    body.dark-mode .nav-btn.active {
+      background: var(--primary-soft) !important;
+      color: #ffffff !important;
+      box-shadow: inset 0 0 0 1.5px var(--primary) !important;
+    }
+
+    body.dark-mode .cal-day.st-menstrues,
+    body.dark-mode .cal-day.st-menstrues.st-ramadan {
+      background: linear-gradient(135deg, var(--primary-soft), rgba(34, 42, 58, 0.95)) !important;
+      border-color: var(--primary) !important;
+    }
+
+    body.dark-mode .progress-fill {
+      background: linear-gradient(90deg, var(--mint), var(--primary)) !important;
+    }
+
+  
+    /* --- Spacing between number and J + Theme-synced Secondary Buttons & Popovers (1.1.99) --- */
+    .num-j-wrap {
+      gap: 8px !important;
+    }
+    .num-j-wrap span,
+    .num-j-wrap .j-unit {
+      margin-inline-start: 4px;
+      font-weight: 800;
+    }
+
+    .alert-status-pill {
+      background: var(--primary-soft) !important;
+      color: var(--primary-dark) !important;
+      border: 1px solid var(--card-border) !important;
+    }
+
+    .btn-soft,
+    .btn-secondary {
+      background: var(--primary-soft) !important;
+      color: var(--primary-dark) !important;
+      border: 1px solid var(--card-border) !important;
+    }
+
+    body.dark-mode .alert-status-pill {
+      background: rgba(34, 44, 62, 0.96) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border-color: var(--primary) !important;
+    }
+
+    body.dark-mode .btn-soft,
+    body.dark-mode .btn-secondary {
+      background: rgba(34, 42, 58, 0.96) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border-color: var(--primary) !important;
+    }
+
+    /* Dark mode for custom numeric popover grids (0..7) */
+    body.dark-mode [class*="popover"],
+    body.dark-mode [class*="picker-grid"],
+    body.dark-mode [class*="num-grid"],
+    body.dark-mode [class*="day-grid"] {
+      background: #171e2b !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65) !important;
+    }
+    body.dark-mode [class*="popover"] button:not(.active):not(.selected),
+    body.dark-mode [class*="picker-grid"] button:not(.active):not(.selected),
+    body.dark-mode [class*="num-grid"] button:not(.active):not(.selected) {
+      background: rgba(34, 42, 58, 0.95) !important;
+      border-color: var(--card-border) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+    body.dark-mode [class*="popover"] button.active,
+    body.dark-mode [class*="popover"] button.selected,
+    body.dark-mode [class*="picker-grid"] button.active,
+    body.dark-mode [class*="picker-grid"] button.selected {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+  
+    /* --- 1.1.99: Fix "Jeûne accompli" (#toggleTodayFast) & "Historique de vos cycles" (.hist-item) --- */
+    #toggleTodayFast,
+    .btn.btn-mint,
+    .btn-mint {
+      background: linear-gradient(135deg, #f472b6, #db2777) !important;
+      background-image: linear-gradient(135deg, #f472b6, #db2777) !important;
+      border: 1.5px solid #be185d !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28) !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode #toggleTodayFast,
+    body.dark-mode .btn.btn-mint,
+    body.dark-mode .btn-mint {
+      background: linear-gradient(135deg, #ec4899, #9d174d) !important;
+      background-image: linear-gradient(135deg, #ec4899, #9d174d) !important;
+      border: 1.5px solid #f472b6 !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      opacity: 1 !important;
+    }
+
+    body.dark-mode .hist-item,
+    body.dark-mode #cycleHistory .hist-item,
+    body.dark-mode [id*="history"] .hist-item {
+      background: rgba(25, 31, 45, 0.96) !important;
+      background-image: none !important;
+      border-color: var(--card-border) !important;
+      color: #f3f6fa !important;
+      -webkit-text-fill-color: #f3f6fa !important;
+    }
+    body.dark-mode .hist-item *,
+    body.dark-mode #cycleHistory .hist-item * {
+      color: #f3f6fa !important;
+      -webkit-text-fill-color: #f3f6fa !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode .hist-item .badge,
+    body.dark-mode .hist-item span[class*="badge"],
+    body.dark-mode .hist-item span:last-child {
+      background: rgba(36, 44, 62, 0.96) !important;
+      border-color: var(--primary) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+  
+    /* --- 1.1.99 Audit Fix: Home gold button & Footer contrast --- */
+    body.dark-mode button[style*="linear-gradient(145deg, #fff8e6"],
+    body.dark-mode .btn-gold-rattrape {
+      background: linear-gradient(135deg, var(--gold), #8c5c0c) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border-color: rgba(255, 214, 120, 0.45) !important;
+    }
+
+    .app-footer,
+    .footer-contact-link {
+      color: var(--primary-dark) !important;
+    }
+    body.dark-mode .app-footer,
+    body.dark-mode .app-footer div,
+    body.dark-mode .app-footer a,
+    body.dark-mode .footer-contact-link,
+    body.dark-mode .footer-contact-link svg {
+      color: #eef3f8 !important;
+      stroke: #eef3f8 !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode .footer-contact-link:hover {
+      color: var(--primary) !important;
+      stroke: var(--primary) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1850,11 +2855,25 @@
   <div class="bg-deco" id="bgDeco"></div>
 
   <div class="app-container">
-    <!-- Top Language Switcher -->
-    <div class="lang-bar" role="group" aria-label="Language selector">
-      <button class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
-      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
-      <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">🇸🇦 العربية</button>
+    <!-- Top Controls Row: Languages left/center, Day/Night + Palette on the right -->
+    <div class="sakina-top-row" id="sakinaTopRow">
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
+        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">🇸🇦 العربية</button>
+      </div>
+      <div class="sakina-theme-bar" id="sakinaThemeBar">
+        <div class="sakina-theme-pill" role="group" aria-label="Theme and color palette">
+          <button type="button" class="sakina-mode-btn" id="btnThemeDay" title="Mode jour" onclick="setSakinaDarkMode(false)">☀️</button>
+          <button type="button" class="sakina-mode-btn" id="btnThemeNight" title="Mode nuit" onclick="setSakinaDarkMode(true)">🌙</button>
+          <span class="sakina-theme-sep" aria-hidden="true"></span>
+          <button type="button" class="sakina-palette-trigger" id="btnPaletteTrigger" aria-expanded="false" onclick="toggleSakinaPaletteMenu(event)">
+            <span class="sakina-palette-dot" id="sakinaPaletteDot"></span>
+            <span class="sakina-palette-caret">▾</span>
+          </button>
+        </div>
+        <div class="sakina-palette-menu" id="sakinaPaletteMenu" role="menu"></div>
+      </div>
     </div>
 
     <header>
@@ -2299,8 +3318,8 @@
     </section>
 
     <footer class="app-footer" id="appFooter">
-      <div>Sakinah • 1.1.88</div>
-      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.88" aria-label="Send an email about Sakina" title="Send an email about Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
+      <div>Sakinah • 1.1.99</div>
+      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.99" aria-label="Send an email about Sakina" title="Send an email about Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
     </footer>
   </div>
 
@@ -2325,7 +3344,7 @@
 
   <script>
     // --- Configuration mise à jour automatique ---
-    const CURRENT_VERSION_CODE = 26;
+    const CURRENT_VERSION_CODE = 37;
     const UPDATE_VERSION_URL = "https://mon-site.pages.dev/version.json";
 
     const STORAGE_KEY = 'sakinah_app_data_v19';
@@ -2422,7 +3441,7 @@
         notifLeadLabel: 'Jours avant début',
         notifEndLeadLabel: 'Jours avant fin',
         btnValidateAlert: '✅ Valider',
-        alertSavedMsg: (b, e) => `${b}${Number(b) > 1 ? 'js' : 'j'} avant début • ${e}${Number(e) > 1 ? 'js' : 'j'} avant fin`,
+        alertSavedMsg: (b, e) => `${b} ${Number(b) > 1 ? 'j' : 'j'} avant début • ${e} ${Number(e) > 1 ? 'j' : 'j'} avant fin`,
         dayUnitShort: 'J',
         popupCloseBtn: '🌸 Fermer',
         popupNextBtn: '💖 Autre mot doux',
@@ -4652,7 +5671,7 @@
 
         const payload = {
           app: 'Sakina',
-          version: '1.1.88',
+          version: '1.1.99',
           exportedAt: new Date().toISOString(),
           storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
           mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
@@ -4818,7 +5837,7 @@
       const audioDataRaw = typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? localStorage.getItem(RELIEF_AUDIO_STORAGE_KEY) : null;
       const payload = {
         app: 'Sakina',
-        version: '1.1.88',
+        version: '1.1.99',
         exportedAt: new Date().toISOString(),
         storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
         mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
@@ -5453,6 +6472,101 @@
           }, 60);
         });
       })();
+    </script>
+
+
+    <script>
+      const SAKINA_PALETTES = [
+        { id: 'slate',      swatch: 'linear-gradient(135deg, #3998db, #0f446e)', fr: 'Bleu anthracite', en: 'Anthracite Blue', ar: 'أزرق فحمي' },
+        { id: 'sage',       swatch: 'linear-gradient(135deg, #24b887, #095c41)', fr: 'Sauge & Pin',     en: 'Sage & Pine',     ar: 'مريمية وصنوبر' },
+        { id: 'terracotta', swatch: 'linear-gradient(135deg, #eb7854, #9c381b)', fr: 'Terracotta',      en: 'Terracotta',      ar: 'تيراكوتا' },
+        { id: 'amber',      swatch: 'linear-gradient(135deg, #cf924c, #6f4418)', fr: 'Sable & Ambre',   en: 'Sand & Amber',    ar: 'رملي وعنبر' },
+        { id: 'violet',     swatch: 'linear-gradient(135deg, #7d6ff7, #382cb0)', fr: 'Bleu & Violet',   en: 'Blue & Violet',   ar: 'أزرق وبنفسجي' },
+        { id: 'sidi',       swatch: 'linear-gradient(135deg, #3b98ff, #0a4f9e)', fr: 'Sidi Bou Saïd',   en: 'Sidi Bou Saïd',   ar: 'سيدي بوسعيد' },
+        { id: 'rose',       swatch: 'linear-gradient(135deg, #ec6aa3, #a92d66)', fr: 'Rose Sakinah',    en: 'Sakinah Rose',    ar: 'وردي سكينة' }
+      ];
+      const SAKINA_MODE_KEY = 'sakinah_dark_mode_v1';
+      const SAKINA_PALETTE_KEY = 'sakinah_palette_v1';
+
+      function getSakinaLang() {
+        try {
+          if (typeof state !== 'undefined' && state && state.lang) return state.lang;
+        } catch (e) {}
+        return (document.documentElement.lang || 'fr').slice(0, 2);
+      }
+
+      function setSakinaDarkMode(isDark) {
+        const val = !!isDark;
+        document.body.classList.toggle('dark-mode', val);
+        try { localStorage.setItem(SAKINA_MODE_KEY, val ? '1' : '0'); } catch (e) {}
+        const dayBtn = document.getElementById('btnThemeDay');
+        const nightBtn = document.getElementById('btnThemeNight');
+        if (dayBtn) dayBtn.classList.toggle('active', !val);
+        if (nightBtn) nightBtn.classList.toggle('active', val);
+      }
+
+      function setSakinaPalette(paletteId) {
+        const valid = SAKINA_PALETTES.some(p => p.id === paletteId) ? paletteId : 'rose';
+        document.body.setAttribute('data-palette', valid);
+        try { localStorage.setItem(SAKINA_PALETTE_KEY, valid); } catch (e) {}
+        const pObj = SAKINA_PALETTES.find(p => p.id === valid) || SAKINA_PALETTES[6];
+        const dot = document.getElementById('sakinaPaletteDot');
+        if (dot) dot.style.background = pObj.swatch;
+        renderSakinaPaletteMenu();
+      }
+
+      function renderSakinaPaletteMenu() {
+        const menu = document.getElementById('sakinaPaletteMenu');
+        if (!menu) return;
+        const lang = getSakinaLang();
+        const current = document.body.getAttribute('data-palette') || 'rose';
+        menu.innerHTML = SAKINA_PALETTES.map(p => {
+          const label = p[lang] || p.fr;
+          const active = p.id === current ? ' active' : '';
+          return `<button type="button" class="sakina-palette-opt${active}" role="menuitem" onclick="setSakinaPalette('${p.id}'); closeSakinaPaletteMenu();">
+            <span class="sakina-palette-swatch" style="background:${p.swatch};"></span>
+            <span>${label}</span>
+          </button>`;
+        }).join('');
+      }
+
+      function toggleSakinaPaletteMenu(e) {
+        if (e) e.stopPropagation();
+        const menu = document.getElementById('sakinaPaletteMenu');
+        const trig = document.getElementById('btnPaletteTrigger');
+        if (!menu) return;
+        renderSakinaPaletteMenu();
+        const willOpen = !menu.classList.contains('open');
+        menu.classList.toggle('open', willOpen);
+        if (trig) trig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      }
+
+      function closeSakinaPaletteMenu() {
+        const menu = document.getElementById('sakinaPaletteMenu');
+        const trig = document.getElementById('btnPaletteTrigger');
+        if (menu) menu.classList.remove('open');
+        if (trig) trig.setAttribute('aria-expanded', 'false');
+      }
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest || !e.target.closest('#sakinaThemeBar')) {
+          closeSakinaPaletteMenu();
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', function() {
+        let savedDark = false;
+        let savedPalette = 'rose';
+        try {
+          savedDark = localStorage.getItem(SAKINA_MODE_KEY) === '1';
+          savedPalette = localStorage.getItem(SAKINA_PALETTE_KEY) || 'rose';
+        } catch (e) {}
+        setSakinaDarkMode(savedDark);
+        setSakinaPalette(savedPalette);
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => setTimeout(renderSakinaPaletteMenu, 0));
+        });
+      });
     </script>
 
 </body>

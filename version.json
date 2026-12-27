@@ -1,6 +1,6 @@
 {
-  "version": "1.1.88",
-  "versionCode": 26,
-  "apkUrl": "https://mon-site.pages.dev/sakina-1.1.88.apk",
-  "notes": "Version 1.1.88 : lecteur audio forcé en sens LTR (bouton lecture à gauche, barre de progression et temps dans l'ordre standard) même en arabe."
+  "version": "1.1.99",
+  "versionCode": 37,
+  "apkUrl": "https://mon-site.pages.dev/sakina-1.1.99.apk",
+  "notes": "Version 1.1.99 : bouton Jeûne accompli passé en rose pour le distinguer de son voisin."
 }
