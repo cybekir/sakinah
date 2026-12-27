@@ -1558,6 +1558,7 @@
     }
     /* Lecteur audio rose personnalisé (identique sur Mac, PC et Android) */
     .sakina-audio-player {
+      direction: ltr;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1588,6 +1589,8 @@
       transform: scale(0.94);
     }
     .sakina-time {
+      direction: ltr;
+      unicode-bidi: isolate;
       flex-shrink: 0;
       font-size: 0.78rem;
       font-weight: 700;
@@ -1597,6 +1600,7 @@
       text-align: center;
     }
     .sakina-seek {
+      direction: ltr;
       flex: 1;
       -webkit-appearance: none;
       appearance: none;
@@ -2295,8 +2299,8 @@
     </section>
 
     <footer class="app-footer" id="appFooter">
-      <div>Sakinah • 1.1.87</div>
-      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.87" aria-label="Send an email about Sakina" title="Send an email about Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
+      <div>Sakinah • 1.1.88</div>
+      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.88" aria-label="Send an email about Sakina" title="Send an email about Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
     </footer>
   </div>
 
@@ -2321,7 +2325,7 @@
 
   <script>
     // --- Configuration mise à jour automatique ---
-    const CURRENT_VERSION_CODE = 25;
+    const CURRENT_VERSION_CODE = 26;
     const UPDATE_VERSION_URL = "https://mon-site.pages.dev/version.json";
 
     const STORAGE_KEY = 'sakinah_app_data_v19';
@@ -4648,7 +4652,7 @@
 
         const payload = {
           app: 'Sakina',
-          version: '1.1.87',
+          version: '1.1.88',
           exportedAt: new Date().toISOString(),
           storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
           mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
@@ -4814,7 +4818,7 @@
       const audioDataRaw = typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? localStorage.getItem(RELIEF_AUDIO_STORAGE_KEY) : null;
       const payload = {
         app: 'Sakina',
-        version: '1.1.87',
+        version: '1.1.88',
         exportedAt: new Date().toISOString(),
         storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
         mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
